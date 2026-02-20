@@ -1,0 +1,50 @@
+
+EBNF Grammar:
+
+<program> → program <stmt_list> end_program 
+
+
+<stmt_list> → { <stmt> ; } 
+
+
+<stmt> → <assignment>  
+
+	| <if_stmt>  
+
+	| <loop_stmt>  
+
+
+<assignment> → <var> = <expr> 
+
+
+<if_stmt> → if ( <logic_expr> ) <stmt_list> end_if 
+
+
+<loop_stmt> → loop ( <var> = <var> : <var> ) <stmt_list> end_loop 
+
+
+<logic_expr> → <var> <logic_op> <var> 
+
+
+<logic_op> → == | != | > | < | >= | <= 
+
+
+<expr> → <term> { (+ | -) <term> } 
+
+
+<term> → <factor> { (  *  |  /  |  %  ) <factor> } 
+
+
+<factor> → ( <expr> )  
+
+	| <var>  
+
+	| <number> 
+
+<var> → <letter> { <letter> | <digit> } 
+
+<number> → <digit> {  <digit>  } 
+
+<letter> → A–Z | a-z  
+
+<digit> → 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 
